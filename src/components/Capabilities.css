@@ -1,0 +1,157 @@
+/* ===== CAPABILITIES ===== */
+.caps__header {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  max-width: 560px;
+}
+
+.caps__title {
+  margin-block: 0.5rem 0.75rem;
+}
+
+/* ── Bento Grid ── */
+.caps__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: auto;
+  gap: 1rem;
+}
+
+/* Bento sizing */
+.caps__card--large { grid-row: span 2; }
+.caps__card--wide  { grid-column: span 2; }
+
+/* ── Card Base ── */
+.caps__card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: clamp(1.5rem, 3vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  transition:
+    border-color var(--t-base) var(--ease-out),
+    background var(--t-base) var(--ease-out),
+    transform var(--t-base) var(--ease-out),
+    box-shadow var(--t-base) var(--ease-out);
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Top border glow on hover */
+.caps__card::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity var(--t-slow);
+}
+
+.caps__card:hover {
+  border-color: var(--border-2);
+  background: var(--bg-card-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.caps__card:hover::before {
+  opacity: 1;
+}
+
+/* Card header row */
+.caps__card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.caps__num {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--text-3);
+  letter-spacing: 0.1em;
+}
+
+.caps__icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-dim);
+  border: 1px solid rgba(124, 108, 255, 0.15);
+  border-radius: var(--r-md);
+  color: var(--accent);
+  flex-shrink: 0;
+  transition: background var(--t-base), box-shadow var(--t-base);
+}
+
+.caps__card:hover .caps__icon {
+  background: rgba(124, 108, 255, 0.18);
+  box-shadow: 0 0 20px rgba(124, 108, 255, 0.2);
+}
+
+.caps__card-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+/* Large card gets bigger title */
+.caps__card--large .caps__card-title {
+  font-size: 1.4rem;
+}
+
+.caps__card-desc {
+  font-size: 0.875rem;
+  color: var(--text-2);
+  line-height: 1.7;
+  flex: 1;
+}
+
+.caps__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: auto;
+}
+
+.caps__tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-3);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  padding: 0.2rem 0.6rem;
+  letter-spacing: 0.05em;
+  transition: color var(--t-base), border-color var(--t-base);
+}
+
+.caps__card:hover .caps__tag {
+  color: var(--text-2);
+  border-color: var(--border-2);
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .caps__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .caps__card--large { grid-row: span 1; }
+  .caps__card--wide  { grid-column: span 2; }
+}
+
+@media (max-width: 600px) {
+  .caps__grid {
+    grid-template-columns: 1fr;
+  }
+  .caps__card--wide { grid-column: span 1; }
+}

@@ -1,0 +1,297 @@
+/* ===== PRODUCTS ===== */
+.products__header {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  max-width: 560px;
+}
+
+.products__header .section-title { margin-block: 0.5rem 0.75rem; }
+
+/* ── Shell wrapper ── */
+.products__shell {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+}
+
+/* ── Tab Rail ── */
+.products__tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.products__tabs::-webkit-scrollbar { display: none; }
+
+.products__tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  padding: 1.25rem 1.5rem;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition:
+    background var(--t-base),
+    border-color var(--t-base);
+  text-align: left;
+  min-width: 140px;
+}
+
+.products__tab:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.products__tab.is-active {
+  border-bottom-color: var(--tab-c);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.products__tab-num {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-3);
+  letter-spacing: 0.08em;
+}
+
+.products__tab-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-2);
+  letter-spacing: -0.02em;
+  transition: color var(--t-base);
+}
+
+.products__tab.is-active .products__tab-name {
+  color: var(--text);
+}
+
+.products__tab-label {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  color: var(--text-3);
+}
+
+/* ── Panel ── */
+.products__panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  animation: fade-in-up 0.35s var(--ease-out) both;
+}
+
+.products__info {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border-right: 1px solid var(--border);
+}
+
+.products__name {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.04em;
+}
+
+.products__tagline {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--prod-c);
+  letter-spacing: -0.01em;
+}
+
+.products__desc {
+  font-size: 0.925rem;
+  color: var(--text-2);
+  line-height: 1.75;
+}
+
+.products__features {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-block: 0.5rem;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.products__features li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.875rem;
+  color: var(--text-2);
+}
+
+.products__features svg { flex-shrink: 0; }
+
+.products__cta {
+  align-self: flex-start;
+  border: 1px solid;
+  border-radius: var(--r-full);
+  font-family: var(--font-display);
+  padding: 0.65rem 1.35rem;
+  font-size: 0.85rem;
+  transition: filter var(--t-base), transform var(--t-base);
+}
+.products__cta:hover { filter: brightness(1.15); transform: translateY(-1px); }
+
+/* ── Visualization panel ── */
+.products__viz {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── Inscrape viz ─── */
+.pviz {
+  width: 100%;
+  max-width: 320px;
+  background: var(--bg);
+  border: 1px solid var(--border-2);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  font-family: var(--font-mono);
+}
+
+.pviz--inscrape .pviz__title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.7rem 1rem;
+  background: rgba(255,255,255,0.02);
+  border-bottom: 1px solid var(--border);
+}
+.pviz__dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.pviz__filename {
+  font-size: 0.68rem;
+  color: var(--text-3);
+  margin-left: 0.5rem;
+}
+
+.pviz--inscrape .pviz__body {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.pviz__row {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  line-height: 1.8;
+}
+.pviz__key   { color: #7070a0; }
+.pviz__val   { color: var(--text-2); }
+.pviz__val--num  { color: #79c0ff; }
+.pviz__val--bool { color: #ff7b72; }
+
+.pviz--inscrape .pviz__footer {
+  padding: 0.6rem 1rem;
+  font-size: 0.68rem;
+  color: var(--text-3);
+  border-top: 1px solid var(--border);
+}
+
+/* ─── Nirvana viz ─── */
+.pviz--nirvana {
+  padding: 1.25rem;
+}
+.pviz__chart-label {
+  font-size: 0.65rem;
+  color: var(--text-3);
+  margin-bottom: 0.75rem;
+}
+.pviz__chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 80px;
+  margin-bottom: 1rem;
+}
+.pviz__bar {
+  flex: 1;
+  height: var(--h);
+  background: rgba(255,255,255,0.07);
+  border-radius: 2px 2px 0 0;
+  transition: background var(--t-base);
+}
+.pviz__bar--spike {
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.4);
+  animation: blink 1.5s ease infinite;
+}
+.pviz__alert-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.75rem;
+  background: rgba(0, 212, 255, 0.06);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: var(--r-md);
+}
+.pviz__alert-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 3px;
+  animation: blink 1.2s ease infinite;
+}
+.pviz__alert-box strong, .pviz__alert-box span {
+  display: block;
+  font-size: 0.72rem;
+}
+.pviz__alert-box strong { color: var(--text); margin-bottom: 2px; }
+.pviz__alert-box span   { color: var(--text-2); }
+
+/* ─── SwarmScope viz ─── */
+.pviz--swarm {
+  padding: 1.25rem;
+}
+.pviz__graph {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 1rem;
+}
+.pviz__trace {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+.pviz__trace-row {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.6rem;
+  font-size: 0.68rem;
+  border-right: 1px solid var(--border);
+}
+.pviz__trace-row:last-child { border-right: none; }
+.pviz__trace-row span  { color: var(--text-3); margin-bottom: 2px; }
+.pviz__trace-row strong { color: var(--text); font-size: 0.8rem; }
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .products__panel {
+    grid-template-columns: 1fr;
+  }
+  .products__info { border-right: none; border-bottom: 1px solid var(--border); }
+}
+
+@media (max-width: 600px) {
+  .products__tab { min-width: 120px; padding: 1rem; }
+}

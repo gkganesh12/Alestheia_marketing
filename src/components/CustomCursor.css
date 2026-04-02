@@ -1,0 +1,75 @@
+/* Hide default cursor when custom cursor is active */
+.custom-cursor-active,
+.custom-cursor-active * {
+  cursor: none !important;
+}
+
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99999;
+  pointer-events: none;
+  will-change: transform;
+  transition: transform 0.05s ease-out;
+}
+
+.cursor-dot img {
+  width: 24px;
+  height: 24px;
+  filter: invert(1) sepia(1) saturate(5) hue-rotate(160deg) brightness(1.2);
+  opacity: 0.9;
+  transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+.cursor-dot.clicking img {
+  opacity: 1;
+  filter: invert(1) sepia(1) saturate(8) hue-rotate(160deg) brightness(1.5) drop-shadow(0 0 6px rgba(0, 229, 255, 0.6));
+}
+
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid rgba(var(--primary-rgb), 0.3);
+  border-radius: 50%;
+  z-index: 99998;
+  pointer-events: none;
+  will-change: transform;
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              height 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.3s ease,
+              background 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.cursor-ring.hovering {
+  width: 60px;
+  height: 60px;
+  border-color: rgba(var(--primary-rgb), 0.5);
+  background: rgba(var(--primary-rgb), 0.04);
+  box-shadow: 0 0 20px rgba(var(--primary-rgb), 0.15);
+}
+
+.cursor-ring.clicking {
+  width: 36px;
+  height: 36px;
+  border-color: rgba(var(--primary-rgb), 0.6);
+  background: rgba(var(--primary-rgb), 0.06);
+}
+
+/* Hide on mobile */
+@media (max-width: 768px), (hover: none) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-ring {
+    transition: none;
+  }
+}

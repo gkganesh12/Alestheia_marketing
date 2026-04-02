@@ -1,0 +1,138 @@
+/* ===== ABOUT ===== */
+.about__layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(3rem, 7vw, 7rem);
+  align-items: start;
+}
+
+/* ── Left ── */
+.about__left {
+  position: sticky;
+  top: 6rem;
+}
+
+.about__statement {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-block: 1rem 1.5rem;
+}
+
+.about__statement em {
+  font-style: normal;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--cyber) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.about__desc {
+  font-size: 1rem;
+  color: var(--text-2);
+  line-height: 1.75;
+  max-width: 440px;
+  margin-bottom: 2.5rem;
+}
+
+.about__proof {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.about__proof-item {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.about__proof-num {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  flex-shrink: 0;
+  min-width: 3ch;
+}
+
+.about__proof-text {
+  font-size: 0.875rem;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+
+/* ── Right ── */
+.about__right {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.about__pillar {
+  display: flex;
+  gap: 1.5rem;
+  padding-block: 2rem;
+  border-bottom: 1px solid var(--border);
+  transition: background var(--t-base);
+  border-radius: var(--r-md);
+  padding-inline: 1rem;
+  margin-inline: -1rem;
+}
+
+.about__pillar:first-child {
+  padding-top: 0;
+}
+
+.about__pillar:last-child {
+  border-bottom: none;
+}
+
+.about__pillar:hover {
+  background: var(--bg-card);
+}
+
+.about__pillar-num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  padding-top: 0.15rem;
+  flex-shrink: 0;
+}
+
+.about__pillar-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+.about__pillar-body {
+  font-size: 0.9rem;
+  color: var(--text-2);
+  line-height: 1.7;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .about__layout {
+    grid-template-columns: 1fr;
+  }
+  .about__left {
+    position: static;
+  }
+  .about__statement {
+    font-size: clamp(1.7rem, 5vw, 2.2rem);
+  }
+}
